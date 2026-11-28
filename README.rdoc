@@ -8,3 +8,16 @@ Ruby version 2.2.3
 Live at https://guarded-chamber-91508.herokuapp.com
 
 <tt>rake doc:app</tt>.
+
+== Who can change posts
+
+Anyone can read posts. Only the blog author can create, edit and delete them.
+The write actions ask for HTTP basic authentication credentials.
+
+Set these environment variables on the deployment to enable writing:
+
+* BLOG_AUTHOR_USERNAME - the author user name
+* BLOG_AUTHOR_PASSWORD - the author password
+
+If either variable is missing, the app refuses every write request and stays
+read-only. Local development uses the credentials in config/secrets.yml.

@@ -1,4 +1,5 @@
 class PostsController < ApplicationController
+  before_action :require_author, only: [:new, :create, :edit, :update, :destroy]
   before_action :find_post, only: [:show, :edit, :update, :destroy]
 
   def index
